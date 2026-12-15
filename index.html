@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>练吃算 健身计划</title>
 <meta name="claude:search" content="一款手机健身应用：底部三个标签切换训练打卡、饮食餐单和热量计算。选择增肌或减脂课程，看周一到周日每天的动作插图、做法和组数并逐组打卡，记录练后蛋白粉和肌酸。饮食页按训练日、有氧日、休息日给出餐单、补剂时间线和采购清单；热量页输入吃了什么、怎么做、吃了多少，按中国食物成分表算大卡。类似 Keep 的训练打卡与饮食记录 App。">
 <meta name="theme-color" content="#ff5b14">
@@ -13,18 +13,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#6b6b70,#a5a3a0);--line:light-dark(#e6e3de,#2b2b30);--card:light-dark(#f5f3ef,#1d1d21);--soft:light-dark(#fff1e8,#2a1a12);--blueSoft:light-dark(#eef1ff,#161a30);--or:#ff5b14;--oi:#141414;--blue:light-dark(#1f45ff,#8197ff);--ok:light-dark(#0f8a4a,#4fd38b);--yel:#f2b705;--dark:light-dark(#141414,#000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:light-dark(#e9e7e3,#000)}
-body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html{background:light-dark(#e9e7e3,#000);height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;height:100%;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,.sel{-webkit-user-select:text;user-select:text}
+main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.num{font-family:"Barlow Condensed","Noto Sans SC",sans-serif;font-weight:700;line-height:1}
+.num{font-family:"Barlow Condensed","PingFang SC",system-ui,sans-serif;font-weight:700;line-height:1}
 section[hidden]{display:none}
 .pad{padding:0 16px}
 h1{font-size:34px;line-height:1.08;margin:4px 0 10px;font-weight:900}
@@ -150,18 +152,72 @@ textarea{min-height:84px;resize:vertical;border:0;background:transparent;padding
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
 .note{font-size:13px;color:var(--mute)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{flex:none;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:64px}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#8a8a8f;text-decoration:none;font-size:12px;font-weight:500;position:relative}
 nav a svg{width:26px;height:26px}
 nav a[aria-current]{color:var(--or);font-weight:700}
 nav a[aria-current]::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--or)}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 .toast.on{opacity:1}
+
+.hero .go{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:16px;background:#141414;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+.week{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 16px}
+.week::-webkit-scrollbar,.fols::-webkit-scrollbar,.pager::-webkit-scrollbar{display:none}
+.wd{flex:0 0 138px;scroll-snap-align:start;border:0;border-radius:20px;background:var(--card);padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:168px;position:relative}
+.wd .fig{width:52px;height:52px;border-radius:14px;background:var(--bg)}.wd .fig svg{width:46px;height:46px}
+.wd b{font-size:15px;line-height:1.25}.wd small{font-size:12px;color:var(--mute)}
+.wd .wk{font-size:13px;font-weight:700;color:var(--mute)}
+.wd.today{background:var(--ink);color:var(--bg)}.wd.today small,.wd.today .wk{color:inherit;opacity:.75}
+.wd .ck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
+.fols{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}
+.fols .card{flex:0 0 78%;scroll-snap-align:start;margin:0}
+.ov{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;background:var(--bg);z-index:20;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
+.ov.on{transform:none;visibility:visible;transition:transform .28s ease}
+.ovbar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.ovbar .t{flex:1;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovbody{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.ovfoot{flex:none;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.ovfoot .btn{flex:1;min-height:54px;font-size:17px;border-radius:16px}
+.ovfoot .btn.sq{flex:0 0 54px;padding:0;font-size:22px}
+.ib{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.dhero{background:var(--or);color:#141414;padding:16px;border-radius:0 0 28px 28px}
+.dhero.ca{background:var(--blue);color:#fff}.dhero.re{background:var(--card);color:var(--ink)}
+.dhero h1{margin:6px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:rgba(255,255,255,.28);border-radius:14px;padding:10px}
+.stats .num{font-size:30px;display:block}.stats small{font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px}
+.tile{border:1px solid var(--line);border-radius:20px;padding:10px;text-align:left;background:var(--bg);display:flex;flex-direction:column;gap:6px;position:relative}
+.tile .fig{width:100%;height:96px;border-radius:14px}.tile .fig svg{width:84px;height:84px}
+.tile b{font-size:15px;line-height:1.3}.tile small{font-size:12px;color:var(--mute)}
+.tile .no{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;display:grid;place-items:center}
+.md{display:flex;gap:4px;flex-wrap:wrap}.md i{width:8px;height:8px;border-radius:50%;background:var(--line)}.md i.on{background:var(--ok)}
+.segs{flex:1;display:flex;gap:4px}.segs i{flex:1;height:6px;border-radius:3px;background:var(--line)}.segs i.on{background:var(--ok)}.segs i.cur{background:var(--or)}
+.pager{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 20px}
+.bigfig{height:min(30vh,230px);border-radius:28px;background:var(--soft);display:grid;place-items:center}
+.bigfig svg{height:85%;width:auto}
+.page .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 2px}
+.page .nm h2{margin:0;font-size:28px}
+.setline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
+.setline div{background:var(--card);border-radius:18px;padding:12px 14px}
+.setline .num{font-size:44px;display:block}.setline small{font-size:13px;color:var(--mute)}
+.sdots{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sdots .set{width:44px;height:44px}
+.sdots .set.cur{border-color:var(--or);color:var(--or)}
+.restov{position:fixed;inset:0;margin:0 auto;max-width:520px;z-index:30;background:rgba(20,20,20,.97);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.restov.on{display:flex}
+.restov .ring{width:220px;height:220px}.restov .ring .num{font-size:72px;color:#fff}.restov .ring div{color:#bbb}
+.restov .row{justify-content:center}.restov .btn{border-color:#fff;color:#fff;min-width:120px}.restov .btn.o{color:#141414;border-color:var(--or)}
+.finish{flex:1;overflow-y:auto;padding:32px 16px;text-align:center}
+.finish .big{color:var(--or)}
+.finish .stats div{background:var(--card)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<main id="scroller">
 
 <section id="train">
 <div class="hero">
@@ -173,11 +229,13 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:4px;width:5px;hei
 <div class="kick" id="planProg"></div>
 <div class="cal" id="planCal" aria-label="课程打卡日历"></div>
 <div class="sup" id="supCard"></div>
+<button class="go" id="openToday">查看今天的训练 ›</button>
 </div>
 <h2 class="pad" style="margin-bottom:0">选择课程 <span class="note" style="font-weight:400">共 11 套，左右滑动</span></h2>
 <div class="plans" id="plans" aria-label="选择课程"></div>
-<div class="days" id="days"></div>
-<div class="pad"><div id="dayHead"></div><div id="exList"></div><div id="follow"></div><div style="height:16px"></div></div>
+<h2 class="pad" style="margin-bottom:8px">本周计划 <span class="note" style="font-weight:400">点一天进去看</span></h2>
+<div class="week" id="days"></div>
+<div class="pad"><div id="follow"></div><div style="height:16px"></div></div>
 </section>
 
 <section id="meals" hidden>
@@ -245,11 +303,15 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:4px;width:5px;hei
 </div>
 </section>
 
+</main>
 <nav aria-label="主导航"><div>
 <a href="#train" id="t-train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg>训练</a>
 <a href="#meals" id="t-meals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4"/></svg>饮食</a>
 <a href="#calories" id="t-calories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-8Z"/></svg>热量</a>
 </div></nav>
+<div class="ov" id="dayView" aria-hidden="true"><div class="ovbar"><button class="ib" id="dayBack" aria-label="返回">‹</button><div class="t" id="dayBarT"></div></div><div class="ovbody" id="dayBody"></div><div class="ovfoot" id="dayFoot"></div></div>
+<div class="ov" id="runView" aria-hidden="true"><div class="ovbar"><button class="ib" id="runClose" aria-label="退出训练">×</button><div class="segs" id="runSegs"></div><span class="s mute" id="runPos"></span></div><div class="pager" id="pager"></div><div class="ovfoot" id="runFoot"></div></div>
+<div class="restov" id="restView" role="dialog" aria-label="组间休息"></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -513,29 +575,80 @@ function renderTrain(){
   const sg=supGet(tk);
   $('#supCard').innerHTML=supRows(td[0]).map(([key,a,b])=>`<div class="srow">${key==='pre'?'<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M8 12h18v12a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8Z" fill="#6b3e1e"/><path d="M26 15h3a4 4 0 0 1 0 8h-3" stroke="#6b3e1e" stroke-width="3" fill="none"/><path d="M13 3c0 3 3 3 3 6M19 3c0 3 3 3 3 6" stroke="#bbb" stroke-width="2" stroke-linecap="round" fill="none"/></svg>':'<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="9" y="6" width="18" height="26" rx="5" fill="#1f45ff"/><rect x="11" y="2" width="14" height="6" rx="2" fill="#141414"/><rect x="12" y="14" width="12" height="8" rx="2" fill="#fff"/></svg>'}<div><b>${a}</b><span>${b}</span></div><button class="tog" data-sup="${key}" aria-pressed="${!!sg[key]}">${sg[key]?'已吃 ✓':'打卡'}</button></div>`).join('');
   $('#plans').innerHTML=PLANS.map(x=>`<button class="plan" aria-pressed="${x.id===p.id}" data-p="${x.id}">${x.n}<small>${x.d}</small></button>`).join('');
-  $('#days').innerHTML=p.w.map((d,i)=>{const k=dk(dateOf(i));return `<button aria-pressed="${i===selDay}" data-d="${i}"><b>${WD[i]}</b><span>${d[0]===R?'休息':d[0]===C?'有氧':esc(d[1].split(/[ （+]/)[0])}</span><i>${st.done[k]?.fin?'✓':''}</i></button>`}).join('');
-  renderDay();
+  const todayIdx=(new Date().getDay()+6)%7;
+  $('#openToday').textContent=td[0]===R?'今天休息 · 看看建议 ›':(st.done[tk]?.fin?'今天已完成 ✓ · 再看一下 ›':got?'继续今天的训练 ›':'开始今天的训练 ›');
+  $('#days').innerHTML=p.w.map((d,i)=>{const k=dk(dateOf(i));const n=d[2].length;const first=d[2][0]?.[0];
+    return `<button class="wd ${i===todayIdx?'today':''}" data-d="${i}">${st.done[k]?.fin?'<span class="ck">✓</span>':''}<span class="wk">${WD[i]}${i===todayIdx?' · 今天':''}</span><span class="fig">${first?figSvg(first):'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 40a14 14 0 1 0 18-20 12 12 0 1 1-18 20Z" fill="#b9c1f5"/></svg>'}</span><b>${esc(d[1])}</b><small>${d[0]===R?'休息日':`${typeName(d[0])} · ${n} 个动作`}</small></button>`}).join('');
+  if(viewDay!==null)renderDayView();if(run)renderRun();
 }
-function renderDay(){
-  const p=plan();const d=p.w[selDay];const k=dk(dateOf(selDay));const rec=st.done[k]||{sets:{}};
-  const fut=dateOf(selDay)>new Date();
-  $('#dayHead').innerHTML=`<h2><span class="dtag ${d[0]}">${typeName(d[0])}</span> ${WD[selDay]} · ${esc(d[1])}</h2>`;
-  if(d[0]===R){$('#exList').innerHTML=`<div class="rest"><h3>今天不练，肌肉在休息时长</h3><p class="mute" style="margin-top:6px">散步 30 分钟、拉伸 10 分钟，睡够 7–8 小时。肌酸照常 5 g，饮食看「饮食 · 休息日」。</p></div>`;return}
-  $('#exList').innerHTML=d[2].map((e,i)=>{const x=EX[e[0]];const s=rec.sets[i]||[];
-    return `<div class="card ex"><div class="top"><div class="fig">${figSvg(e[0])}</div><div><h3>${x.n}</h3><div class="s mute">${x.m} · ${e[1]} 组 × ${e[2]}${e[3]?` · 休息 ${e[3]} 秒`:''}</div></div></div>
-    <div class="sets">${Array.from({length:e[1]},(_,j)=>`<button class="set" aria-label="${x.n} 第 ${j+1} 组" aria-pressed="${!!s[j]}" data-e="${i}" data-s="${j}" ${fut?'disabled':''}>${s[j]?'✓':j+1}</button>`).join('')}${e[3]?`<button class="tm" data-tm="${e[3]}">计时 ${e[3]}s</button>`:''}</div>
+/* ---------- 单日页面 + 跟练模式 ---------- */
+let viewDay=null,run=null,rest=null;
+const recOf=i=>{const k=dk(dateOf(i));return st.done[k]||(st.done[k]={plan:st.plan,sets:{},fin:false})};
+const estMin=d=>Math.round(d[2].reduce((a,e)=>a+(e[3]?e[1]*(e[3]+45)/60:parseInt(e[2])||10),0)/5)*5;
+const setsDone=(r,i)=>(r.sets[i]||[]).filter(Boolean).length;
+const isFut=i=>dateOf(i)>new Date();
+function showOv(id,on){const el=$(id);el.classList.toggle('on',on);el.setAttribute('aria-hidden',!on)}
+function openDay(i){viewDay=i;renderDayView();showOv('#dayView',true);$('#dayBody').scrollTop=0}
+function closeDay(){viewDay=null;showOv('#dayView',false)}
+function renderDayView(){
+  const i=viewDay;const d=plan().w[i];const k=dk(dateOf(i));const r=st.done[k]||{sets:{}};
+  const tot=d[2].reduce((a,e)=>a+e[1],0);const got=d[2].reduce((a,e,j)=>a+setsDone(r,j),0);
+  $('#dayBarT').textContent=`${WD[i]} · ${k}`;
+  let body=`<div class="dhero ${d[0]}"><span class="dtag ${d[0]==='tr'?'':d[0]}" style="${d[0]==='tr'?'background:#141414;color:#fff':''}">${typeName(d[0])}</span><h1>${esc(d[1])}</h1>`;
+  if(d[0]===R){$('#dayBody').innerHTML=body+`<p>今天不练，肌肉是在休息时长出来的。</p></div><div class="pad"><div class="rules" style="margin-top:16px"><div><h3>散步 30 分钟</h3><p>轻松走，促进恢复。</p></div><div><h3>拉伸 10 分钟</h3><p>胸、背、腿、臀各 30 秒。</p></div><div><h3>睡够 7–8 小时</h3><p>睡眠是最便宜的增肌补剂。</p></div><div><h3>肌酸照常 5 g</h3><p>饮食看「饮食 · 休息日」。</p></div></div></div>`;
+    $('#dayFoot').innerHTML=`<button class="btn p" id="dayBack2">返回</button>`;return}
+  body+=`<div class="stats"><div><span class="num">${d[2].length}</span><small>个动作</small></div><div><span class="num">${got}/${tot}</span><small>组已完成</small></div><div><span class="num">${estMin(d)}</span><small>分钟左右</small></div></div></div>`;
+  body+=`<h2 class="pad" style="margin:18px 0 0">训练大纲 <span class="note" style="font-weight:400">点动作从它开始</span></h2><div class="tiles">`+d[2].map((e,j)=>{const x=EX[e[0]];const n=setsDone(r,j);
+    return `<button class="tile" data-goto="${j}"><span class="no">${n>=e[1]?'✓':j+1}</span><span class="fig">${figSvg(e[0])}</span><b>${x.n}</b><small>${e[1]} 组 × ${e[2]}${e[3]?` · 歇 ${e[3]}s`:''}</small><span class="md">${Array.from({length:e[1]},(_,b)=>`<i class="${r.sets[j]?.[b]?'on':''}"></i>`).join('')}</span></button>`}).join('')+`</div>`;
+  if(d[2].some(e=>e[0]==='follow'))body+=`<p class="pad note">今天有跟练视频，在训练页底部「HIIT 跟练视频库」里选一个。</p>`;
+  $('#dayBody').innerHTML=body;
+  const fut=isFut(i);const fin=st.done[k]?.fin;
+  $('#dayFoot').innerHTML=fut?`<button class="btn" disabled>还没到这一天</button>`:fin?`<button class="btn" id="unfin">取消打卡</button><button class="btn o" data-start="0">再练一次</button>`:`<button class="btn o" data-start="${Math.max(0,d[2].findIndex((e,j)=>setsDone(r,j)<e[1]))}">${got?'继续训练':'开始训练'}</button>`;
+}
+function startRun(i,j){if(isFut(i)){toast('还没到这一天');return}run={day:i,ex:j,t0:Date.now(),done:false};renderRun(true);showOv('#runView',true)}
+function closeRun(){run=null;clearInterval(rest?.h);rest=null;$('#restView').classList.remove('on');showOv('#runView',false);renderTrain()}
+function renderRun(jump){
+  const d=plan().w[run.day];const r=recOf(run.day);const pager=$('#pager');
+  $('#runSegs').innerHTML=d[2].map((e,j)=>`<i class="${setsDone(r,j)>=e[1]?'on':''} ${j===run.ex&&!run.done?'cur':''}"></i>`).join('');
+  $('#runPos').textContent=run.done?'完成':`${run.ex+1}/${d[2].length}`;
+  if(run.done){const tot=d[2].reduce((a,e)=>a+e[1],0);const min=Math.max(1,Math.round((Date.now()-run.t0)/60000));
+    pager.innerHTML=`<div class="finish page"><div class="kick mute">${WD[run.day]} · ${esc(d[1])}</div><span class="big num">完成！</span><p style="margin:8px 0 20px">今天的训练已打卡。练后 30 分钟内记得吃蛋白粉 + 肌酸。</p><div class="stats"><div><span class="num">${d[2].length}</span><small>个动作</small></div><div><span class="num">${tot}</span><small>组</small></div><div><span class="num">${min}</span><small>分钟</small></div></div></div>`;
+    $('#runFoot').innerHTML=`<button class="btn o" id="runEnd">完成，返回</button>`;return}
+  const keep=pager.scrollLeft;
+  pager.innerHTML=d[2].map((e,j)=>{const x=EX[e[0]];const n=setsDone(r,j);const cur=Math.min(n,e[1]-1);
+    return `<section class="page" aria-label="${x.n}"><div class="bigfig">${figSvg(e[0])}</div><div class="nm"><h2>${x.n}</h2><span class="s mute">${x.m}</span></div>
+    <div class="setline"><div><small>${n>=e[1]?'全部完成':'当前'}</small><span class="num">${n>=e[1]?'✓':`${cur+1}<small style="font-size:20px">/${e[1]} 组</small>`}</span></div><div><small>每组</small><span class="num" style="${String(e[2]).length>5?'font-size:30px':''}">${esc(e[2])}</span></div></div>
+    <div class="sdots">${Array.from({length:e[1]},(_,b)=>`<button class="set ${b===n?'cur':''}" aria-label="第 ${b+1} 组" aria-pressed="${!!r.sets[j]?.[b]}" data-e="${j}" data-s="${b}">${r.sets[j]?.[b]?'✓':b+1}</button>`).join('')}</div>
+    <p class="s mute">${e[3]?`组间休息 ${e[3]} 秒，点「完成这一组」自动开始倒计时。`:'做完点「完成」。'}</p>
     <details><summary>怎么做 · 看视频 ›</summary><ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol><div class="tip">要点：${x.t}</div>
-    <div class="vid" id="v-${e[0]}"><div class="row">${VID[e[0]]&&EMB?`<button class="btn sm o" data-play="${e[0]}">▶ 在这里播放</button>`:''}<a class="btn sm" href="${VID[e[0]]?vidUrl(VID[e[0]]):'https://search.bilibili.com/all?keyword='+encodeURIComponent(x.kw)}" target="_blank" rel="noopener">${VID[e[0]]?'B 站：'+VID[e[0]][1]:'B 站搜教学视频'}</a><label class="btn sm" style="margin:0">+ 插入我的视频<input type="file" accept="video/*" multiple data-up="${e[0]}" hidden></label></div></div></details></div>`}).join('')+
-    `<div class="fin"><button class="btn o" id="finish" ${fut?'disabled':''}>${rec.fin?'已打卡 ✓（点一下取消）':'完成今日训练 · 打卡'}</button><span class="note">${fut?'还没到这一天，到当天再打卡。':'做完一组点一下圆圈，全部做完会自动打卡。'}</span></div>`;
+    <div class="vid" id="v-${e[0]}"><div class="row">${VID[e[0]]&&EMB?`<button class="btn sm o" data-play="${e[0]}">▶ 在这里播放</button>`:''}<a class="btn sm" href="${VID[e[0]]?vidUrl(VID[e[0]]):'https://search.bilibili.com/all?keyword='+encodeURIComponent(x.kw)}" target="_blank" rel="noopener">${VID[e[0]]?'B 站：'+VID[e[0]][1]:'B 站搜教学视频'}</a><label class="btn sm" style="margin:0">+ 插入我的视频<input type="file" accept="video/*" multiple data-up="${e[0]}" hidden></label></div></div></details></section>`}).join('');
   d[2].forEach(e=>loadVid(e[0]));
+  const w=pager.clientWidth;pager.scrollTo({left:jump?run.ex*w:keep,behavior:'instant'});
+  if(!jump&&Math.round(keep/w)!==run.ex)pager.scrollTo({left:run.ex*w,behavior:'smooth'});
+  renderRunFoot();
 }
-function toggleSet(i,j){const k=dk(dateOf(selDay));const d=plan().w[selDay];
-  const r=st.done[k]||(st.done[k]={plan:st.plan,sets:{},fin:false});r.plan=st.plan;
-  r.sets[i]=r.sets[i]||[];r.sets[i][j]=!r.sets[i][j];
-  const all=d[2].every((e,a)=>Array.from({length:e[1]},(_,b)=>r.sets[a]?.[b]).every(Boolean));
-  if(all&&!r.fin){r.fin=true;toast('全部完成，已自动打卡！')}
-  sv('state',st);renderTrain();
+function renderRunFoot(){const d=plan().w[run.day];const r=recOf(run.day);const e=d[2][run.ex];const n=setsDone(r,run.ex);const last=run.ex===d[2].length-1;
+  const allDone=d[2].every((x,j)=>setsDone(r,j)>=x[1]);
+  $('#runFoot').innerHTML=`<button class="btn sq" id="runPrev" aria-label="上一个动作" ${run.ex===0?'disabled':''}>‹</button>`+
+   (allDone?`<button class="btn o" id="runFinish">完成训练 · 打卡</button>`:n>=e[1]?`<button class="btn o" id="runNext">${last?'回到没做完的动作':'下一个动作 ›'}</button>`:`<button class="btn o" id="setDone">完成第 ${n+1} 组${e[1]>1?` / ${e[1]}`:''}</button>`)+
+   `<button class="btn sq" id="runNext2" aria-label="下一个动作" ${last?'disabled':''}>›</button>`;
+  $('#runSegs').innerHTML=d[2].map((x,j)=>`<i class="${setsDone(r,j)>=x[1]?'on':''} ${j===run.ex?'cur':''}"></i>`).join('');$('#runPos').textContent=`${run.ex+1}/${d[2].length}`;
 }
+function goEx(j){const d=plan().w[run.day];run.ex=Math.max(0,Math.min(d[2].length-1,j));$('#pager').scrollTo({left:run.ex*$('#pager').clientWidth,behavior:'smooth'});renderRunFoot()}
+function toggleSet(j,b){const r=recOf(run.day);r.plan=st.plan;r.sets[j]=r.sets[j]||[];r.sets[j][b]=!r.sets[j][b];sv('state',st);renderRun()}
+function setDone(){const d=plan().w[run.day];const e=d[2][run.ex];const r=recOf(run.day);r.plan=st.plan;r.sets[run.ex]=r.sets[run.ex]||[];
+  const n=setsDone(r,run.ex);r.sets[run.ex][n]=true;sv('state',st);
+  const moreSets=n+1<e[1];
+  if(e[3]&&(moreSets||run.ex<d[2].length-1))startRest(e[3],moreSets?`下一组：${EX[e[0]].n} 第 ${n+2} 组`:`下一个动作：${EX[d[2][run.ex+1][0]].n}`);
+  if(!moreSets){const nx=d[2].findIndex((x,j)=>j>run.ex&&setsDone(r,j)<x[1]);if(nx>=0){run.ex=nx}}
+  renderRun();
+}
+function startRest(sec,next){clearInterval(rest?.h);rest={t:+sec,total:+sec,next};drawRest();$('#restView').classList.add('on');
+  rest.h=setInterval(()=>{rest.t--;if(rest.t<=0){endRest();toast('休息结束，开始！');try{navigator.vibrate?.([200,100,200])}catch(e){}}else drawRest()},1000)}
+function drawRest(){const L=2*Math.PI*52;const pct=rest.t/rest.total;
+  $('#restView').innerHTML=`<div class="kick" style="color:#bbb">组间休息</div><div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="64" cy="64" r="52" fill="none" stroke="#ff5b14" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*pct} ${L}"/></svg><div><span class="num">${rest.t}</span>秒</div></div><p>${esc(rest.next)}</p><div class="row"><button class="btn" id="restAdd">+15 秒</button><button class="btn o" id="restSkip">跳过休息</button></div>`}
+function endRest(){clearInterval(rest?.h);rest=null;$('#restView').classList.remove('on')}
+function finishRun(){const k=dk(dateOf(run.day));const r=recOf(run.day);r.fin=true;r.plan=st.plan;sv('state',st);run.done=true;renderRun();toast('打卡成功！')}
 let dbp=null;const db=()=>dbp||(dbp=new Promise((ok,no)=>{try{const r=indexedDB.open('fitvid',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
 const urls={};
 async function loadVid(id){try{const d=await db();const recs=await new Promise(ok=>{const out=[];const q=d.transaction('v').objectStore('v').openCursor();q.onsuccess=()=>{const c=q.result;if(!c){ok(out);return}const k=String(c.key);if(k===id||k.startsWith(id+'#'))out.push([k,c.value]);c.continue()};q.onerror=()=>ok(out)});
@@ -548,14 +661,11 @@ async function rmVid(k,id){try{const d=await db();await new Promise(ok=>{const t
 function renderFollow(){const k=dk(new Date());const done=(st.fol||{})[k]||[];
   const list=FOLLOW.filter(f=>ff==='all'||(ff==='easy'&&f[4]===1)||(ff==='30'&&f[1]>=20&&f[1]<=30)||(ff==='long'&&f[1]>=40));
   $('#follow').innerHTML=`<h2>HIIT 跟练视频库</h2><p class="note">跟着视频从头练到尾。新手先选无跳跃的，2 周后再上强度；HIIT 一周 2–3 次就够，别连着两天做。</p>
-  <div class="plans" style="padding:0 0 12px">${FF.map(([v,l])=>`<button class="plan" data-ff="${v}" aria-pressed="${ff===v}">${l}</button>`).join('')}</div>`+
+  <div class="plans" style="padding:0 0 12px;margin:0 -16px;padding-left:16px">${FF.map(([v,l])=>`<button class="plan" data-ff="${v}" aria-pressed="${ff===v}">${l}</button>`).join('')}</div><div class="fols">`+
   list.map(([bv,min,t,tag,lv])=>`<div class="card fol"><div class="fh"><div class="fm"><span class="num">${min}</span><small>分钟</small></div><div><h3>${t}</h3><div class="s mute">${tag} · 难度 ${'●'.repeat(lv)}${'○'.repeat(3-lv)}</div></div></div>
-  <div class="row">${EMB?`<button class="btn sm o" data-fp="${bv}">▶ 在这里跟练</button>`:''}<a class="btn sm" href="${vidUrl([bv])}" target="_blank" rel="noopener">B 站打开</a><button class="btn sm ${done.includes(bv)?'p':''}" data-fd="${bv}">${done.includes(bv)?'今天已练 ✓':'跟练完成'}</button></div><div id="fv-${bv}"></div></div>`).join('')+
-  `<div class="card"><h3>我的跟练视频</h3><p class="s mute" style="margin:4px 0 0">把你自己保存的跟练视频放进来（可以一次选多个），只存在这台手机上。</p><div class="vid" id="v-lib"><div class="row"><label class="btn sm" style="margin:0">+ 添加视频<input type="file" accept="video/*" multiple data-up="lib" hidden></label></div></div></div>`;
+  <div class="row">${EMB?`<button class="btn sm o" data-fp="${bv}">▶ 在这里跟练</button>`:''}<a class="btn sm" href="${vidUrl([bv])}" target="_blank" rel="noopener">B 站打开</a><button class="btn sm ${done.includes(bv)?'p':''}" data-fd="${bv}">${done.includes(bv)?'今天已练 ✓':'跟练完成'}</button></div><div id="fv-${bv}"></div></div>`).join('')+`</div>`+
+  `<div class="card" style="margin-top:12px"><h3>我的跟练视频</h3><p class="s mute" style="margin:4px 0 0">把你自己保存的跟练视频放进来（可以一次选多个），只存在这台手机上。</p><div class="vid" id="v-lib"><div class="row"><label class="btn sm" style="margin:0">+ 添加视频<input type="file" accept="video/*" multiple data-up="lib" hidden></label></div></div></div>`;
   loadVid('lib')}
-let timer=null;
-function startTimer(btn,sec){clearInterval(timer);let t=+sec;document.querySelectorAll('[data-tm]').forEach(b=>b.textContent='计时 '+b.dataset.tm+'s');
-  btn.textContent=t+'s';timer=setInterval(()=>{t--;btn.textContent=t>0?t+'s':'计时 '+sec+'s';if(t<=0){clearInterval(timer);toast('休息结束，开始下一组');try{navigator.vibrate?.(300)}catch(e){}}},1000)}
 
 /* ---------- 目标 ---------- */
 function target(){const p=prof;const bmr=10*p.w+6.25*p.h-5*p.age+(p.sex==='m'?5:-161);const tdee=bmr*+p.act;const k=Math.round((tdee+ +p.goal)/10)*10;
@@ -638,16 +748,28 @@ function logEntry(name,meal,v){const k=dk(new Date());(diary[k]=diary[k]||[]).pu
 /* ---------- 事件 ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.p){if(d.p!==st.plan){st.plan=d.p;st.start=dk(new Date());const g=plan().goal;prof.goal=g;$('#pGoal').value=g;sv('prof',prof);sv('state',st);mealType=null;toast('已切换课程，今天是第 1 天')}renderTrain();renderMeals();renderToday()}
-  else if(d.d){selDay=+d.d;renderTrain()}
-  else if(d.e!==undefined&&d.s!==undefined)toggleSet(+d.e,+d.s);
-  else if(d.tm)startTimer(b,d.tm);
+  else if(d.d){openDay(+d.d)}
+  else if(d.goto!==undefined){startRun(viewDay,+d.goto)}
+  else if(d.start!==undefined){startRun(viewDay,+d.start)}
+  else if(d.e!==undefined&&d.s!==undefined&&run)toggleSet(+d.e,+d.s);
   else if(d.rm)rmVid(d.rm,d.vid);
   else if(d.play){const v=VID[d.play];const box=$('#v-'+d.play);if(v&&box&&!box.querySelector('iframe'))box.insertAdjacentHTML('afterbegin',`<iframe src="${playerUrl(v)}" allowfullscreen allow="autoplay; fullscreen" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:8px"></iframe>`);b.remove()}
   else if(d.sup){const k=dk(new Date());const g=supGet(k);g[d.sup]=!g[d.sup];st.sup[k]=g;sv('state',st);toast(g[d.sup]?'已打卡':'已取消');renderTrain()}
   else if(d.ff){ff=d.ff;renderFollow()}
   else if(d.fp){const box=$('#fv-'+d.fp);if(box&&!box.querySelector('iframe'))box.innerHTML=`<iframe src="${playerUrl([d.fp])}" allowfullscreen allow="autoplay; fullscreen" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:10px"></iframe>`;b.remove()}
   else if(d.fd){const k=dk(new Date());st.fol=st.fol||{};const a=st.fol[k]=st.fol[k]||[];const i=a.indexOf(d.fd);if(i<0){a.push(d.fd);toast('跟练完成！')}else a.splice(i,1);sv('state',st);renderFollow()}
-  else if(b.id==='finish'){const k=dk(dateOf(selDay));const r=st.done[k]||(st.done[k]={plan:st.plan,sets:{},fin:false});r.fin=!r.fin;r.plan=st.plan;sv('state',st);toast(r.fin?'打卡成功！':'已取消打卡');renderTrain()}
+  else if(b.id==='openToday')openDay((new Date().getDay()+6)%7);
+  else if(b.id==='dayBack'||b.id==='dayBack2')closeDay();
+  else if(b.id==='unfin'){const r=recOf(viewDay);r.fin=false;sv('state',st);toast('已取消打卡');renderTrain()}
+  else if(b.id==='runClose'){const r=run&&recOf(run.day);closeRun();if(r&&!r.fin)toast('进度已保存，下次可以接着练')}
+  else if(b.id==='runEnd')closeRun();
+  else if(b.id==='setDone')setDone();
+  else if(b.id==='runNext'){const d=plan().w[run.day];const r=recOf(run.day);const nx=d[2].findIndex((x,j)=>setsDone(r,j)<x[1]);goEx(run.ex<d[2].length-1&&nx<=run.ex?run.ex+1:nx)}
+  else if(b.id==='runNext2')goEx(run.ex+1);
+  else if(b.id==='runPrev')goEx(run.ex-1);
+  else if(b.id==='runFinish')finishRun();
+  else if(b.id==='restSkip')endRest();
+  else if(b.id==='restAdd'){rest.t+=15;rest.total+=15;drawRest()}
   else if(d.mt){mealType=d.mt;renderMeals()}
   else if(d.how!==undefined){const h=$('#how-'+d.how);h.hidden=!h.hidden;b.textContent=h.hidden?'做法 ›':'收起'}
   else if(d.log!==undefined){const m=MEALS[mealType].m[d.log];logEntry(m.n,m.t,mealCalc(m,scaleFor(mealType)));toast('已记入今日热量')}
@@ -676,10 +798,17 @@ $('#undo').onclick=()=>{if(!hist.length)return;cur=JSON.parse(hist.pop());$('#un
 $('#save').onclick=()=>{if(!cur.length){toast('先添加食材');return}const v=cur.reduce((a,r)=>{for(const x in a)a[x]+=r.v[x];return a},{k:0,p:0,f:0,c:0});
   logEntry(cur.map(r=>short(r.n)).slice(0,3).join('、')+(cur.length>3?'等':''),$('#qMeal').value,v);snap();cur=[];renderCur();toast('已记入今日')};
 
+$('#pager').addEventListener('scroll',()=>{if(!run||run.done)return;clearTimeout(window._ps);window._ps=setTimeout(()=>{const j=Math.round($('#pager').scrollLeft/$('#pager').clientWidth);if(j!==run.ex){run.ex=j;renderRunFoot()}},80)},{passive:true});
+addEventListener('resize',()=>{if(run&&!run.done)$('#pager').scrollTo({left:run.ex*$('#pager').clientWidth,behavior:'instant'})});
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let _lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<300&&!e.target.closest('input,textarea,select'))e.preventDefault();_lt=n},{passive:false});
+document.addEventListener('keydown',e=>{if(!run||run.done||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')goEx(run.ex+1);if(e.key==='ArrowLeft')goEx(run.ex-1)});
+
 /* ---------- 路由 ---------- */
 function route(){const h=(location.hash||'#train').slice(1);const v=['train','meals','calories'].includes(h)?h:'train';
   for(const s of ['train','meals','calories']){$('#'+s).hidden=s!==v;const a=$('#t-'+s);if(s===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+addEventListener('hashchange',()=>{route();$('#scroller').scrollTop=0});
 
 /* ---------- 启动 ---------- */
 $('#pSex').value=prof.sex;$('#pAge').value=prof.age;$('#pH').value=prof.h;$('#pW').value=prof.w;$('#pAct').value=prof.act;$('#pGoal').value=prof.goal;
