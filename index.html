@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#6b6b70,#a5a3a0);--line:light-dark(#e6e3de,#2b2b30);--card:light-dark(#f5f3ef,#1d1d21);--soft:light-dark(#fff1e8,#2a1a12);--blueSoft:light-dark(#eef1ff,#161a30);--or:#ff5b14;--oi:#141414;--blue:light-dark(#1f45ff,#8197ff);--ok:light-dark(#0f8a4a,#4fd38b);--yel:#f2b705;--dark:light-dark(#141414,#000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:light-dark(#e9e7e3,#000);height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:light-dark(#e9e7e3,#000);height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0 auto;max-width:520px;height:100%;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,.sel{-webkit-user-select:text;user-select:text}
 main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -152,12 +152,12 @@ textarea{min-height:84px;resize:vertical;border:0;background:transparent;padding
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
 .note{font-size:13px;color:var(--mute)}
-nav{flex:none;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding-bottom:calc(env(safe-area-inset-bottom,0px)*.55)}
-nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:52px}
-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--mute);text-decoration:none;font-size:11px;font-weight:600;position:relative}
-nav a svg{width:24px;height:24px}
+nav{flex:none;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 22px))}
+nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:46px}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--mute);text-decoration:none;font-size:10px;line-height:1.2;font-weight:600;position:relative}
+nav a svg{width:22px;height:22px}
 nav a[aria-current]{color:var(--or);font-weight:700}
-.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 .toast.on{opacity:1}
 
 .hero .go{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:16px;background:#141414;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -176,9 +176,9 @@ nav a[aria-current]{color:var(--or);font-weight:700}
 .ovbar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
 .ovbar .t{flex:1;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ovbody{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
-.ovfoot{flex:none;display:flex;gap:10px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px)*.55);border-top:1px solid var(--line);background:var(--bg)}
-.ovfoot .btn{flex:1;min-height:50px;font-size:17px;border-radius:16px}
-.ovfoot .btn.sq{flex:0 0 50px;padding:0;font-size:22px}
+.ovfoot{flex:none;display:flex;gap:10px;padding:6px 16px max(6px,calc(env(safe-area-inset-bottom,0px) - 18px));border-top:1px solid var(--line);background:var(--bg)}
+.ovfoot .btn{flex:1;min-height:46px;font-size:17px;border-radius:16px}
+.ovfoot .btn.sq{flex:0 0 46px;padding:0;font-size:22px}
 .ib{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
 .dhero{background:var(--or);color:#141414;padding:16px;border-radius:0 0 28px 28px}
 .dhero.ca{background:var(--blue);color:#fff}.dhero.re{background:var(--card);color:var(--ink)}
@@ -399,20 +399,20 @@ stretch:{n:'全身拉伸放松',m:'恢复',s:['每个部位静态拉伸 30 秒',
 const T='tr',C='ca',R='re';
 const PLANS=[
 {id:'gain30',n:'30 天增肌入门',d:'三分化 · 每周 4 练 2 有氧',days:30,goal:'300',note:'每个动作选能标准做到次数上限的重量；连续两次都完成全部组数，下次加 2.5 kg。',w:[
-[T,'胸 + 三头',[['bench',4,'8-10',90],['incdb',3,'10-12',75],['fly',3,'12',60],['dip',3,'力竭',75],['push',3,'12-15',60]]],
-[T,'背 + 二头',[['lat',4,'8-10',90],['row',4,'8-10',90],['crow',3,'12',60],['curl',3,'10-12',60],['hammer',3,'12',60]]],
+[T,'胸 + 三头',[['bench',4,'8-10',120],['incdb',3,'10-12',90],['fly',3,'12',60],['dip',3,'力竭',90],['push',3,'12-15',60]]],
+[T,'背 + 二头',[['lat',4,'8-10',90],['row',4,'8-10',120],['crow',3,'12',60],['curl',3,'10-12',60],['hammer',3,'12',60]]],
 [C,'有氧 + 核心',[['walk',1,'30 分钟',0],['plank',3,'45 秒',45],['crunch',3,'15',45],['legraise',3,'12',45]]],
-[T,'腿 + 臀',[['squat',4,'8-10',120],['rdl',3,'10',90],['legpress',3,'12',90],['bridge',3,'15',60],['calf',4,'15',45]]],
+[T,'腿 + 臀',[['squat',4,'8-10',120],['rdl',3,'10',120],['legpress',3,'12',90],['bridge',3,'15',60],['calf',4,'15',45]]],
 [T,'肩 + 手臂',[['ohp',4,'8-10',90],['lateral',4,'15',45],['face',3,'15',60],['curl',3,'12',60],['push',3,'12',60]]],
 [C,'有氧 · HIIT 跑操',[['hiitrun',1,'4 轮',0],['bike',1,'20 分钟',0],['stretch',1,'10 分钟',0]]],
 [R,'休息',[]]]},
 {id:'gain60',n:'60 天增肌进阶',d:'推拉腿 × 2 · 每周 6 练',days:60,goal:'300',note:'第 1–4 周 8–12 次积累容量；第 5–8 周主项改 5×5 冲重量，辅助动作不变。',w:[
-[T,'推（胸肩三头）',[['bench',5,'6-8',120],['ohp',4,'8-10',90],['incdb',3,'10',75],['lateral',4,'15',45],['push',3,'12',60]]],
-[T,'拉（背二头）',[['pull',4,'6-10',120],['row',4,'8',90],['crow',3,'12',60],['face',3,'15',45],['curl',4,'10',60]]],
+[T,'推（胸肩三头）',[['bench',5,'6-8',120],['ohp',4,'8-10',90],['incdb',3,'10',90],['lateral',4,'15',45],['push',3,'12',60]]],
+[T,'拉（背二头）',[['pull',4,'6-10',120],['row',4,'8',120],['crow',3,'12',60],['face',3,'15',45],['curl',4,'10',60]]],
 [T,'腿',[['squat',5,'6-8',150],['rdl',4,'8',120],['bulg',3,'10/侧',90],['calf',4,'15',45],['legraise',3,'12',45]]],
-[T,'推（容量）',[['incdb',4,'10-12',75],['dip',3,'力竭',75],['fly',3,'15',60],['lateral',4,'15',45],['push',3,'15',45]]],
-[T,'拉（容量）',[['lat',4,'10-12',75],['crow',4,'12',60],['face',3,'15',45],['hammer',3,'12',60],['curl',3,'12',60]]],
-[T,'腿（容量）+ 有氧',[['legpress',4,'12',90],['bulg',3,'12/侧',75],['bridge',4,'12',60],['calf',4,'20',45],['walk',1,'20 分钟',0]]],
+[T,'推（容量）',[['incdb',4,'10-12',90],['dip',3,'力竭',90],['fly',3,'15',60],['lateral',4,'15',45],['push',3,'15',45]]],
+[T,'拉（容量）',[['lat',4,'10-12',90],['crow',4,'12',60],['face',3,'15',45],['hammer',3,'12',60],['curl',3,'12',60]]],
+[T,'腿（容量）+ 有氧',[['legpress',4,'12',90],['bulg',3,'12/侧',90],['bridge',4,'12',60],['calf',4,'20',45],['walk',1,'20 分钟',0]]],
 [R,'休息',[]]]},
 {id:'cut28',n:'28 天减脂塑形',d:'全身力量 + HIIT · 保肌减脂',days:28,goal:'-400',note:'力量训练保肌肉，有氧制造缺口；体重每周掉 0.5–1% 最合适。',w:[
 [T,'全身力量 A',[['goblet',4,'12',75],['bench',3,'10',90],['row',3,'10',90],['ohp',3,'12',60],['plank',3,'45 秒',45]]],
@@ -423,9 +423,9 @@ const PLANS=[
 [C,'长时有氧',[['bike',1,'50 分钟',0]]],
 [R,'休息',[]]]},
 {id:'full3',n:'45 天新手全身',d:'每周 3 练 · 全身 · 最适合零基础',days:45,goal:'300',note:'每次都练全身，隔天一练；动作学标准比加重量重要，前 2 周用轻重量。',w:[
-[T,'全身 A',[['goblet',3,'10-12',90],['dbbench',3,'10-12',90],['lat',3,'10-12',75],['bridge',3,'15',60],['plank',3,'30 秒',45]]],
+[T,'全身 A',[['goblet',3,'10-12',90],['dbbench',3,'10-12',90],['lat',3,'10-12',90],['bridge',3,'15',60],['plank',3,'30 秒',45]]],
 [C,'快走',[['walk',1,'30 分钟',0],['stretch',1,'10 分钟',0]]],
-[T,'全身 B',[['rdl',3,'10',90],['ohp',3,'10',75],['dbrow',3,'12/侧',60],['lunge',3,'10/侧',60],['crunch',3,'15',45]]],
+[T,'全身 B',[['rdl',3,'10',120],['ohp',3,'10',90],['dbrow',3,'12/侧',60],['lunge',3,'10/侧',60],['crunch',3,'15',45]]],
 [R,'休息',[]],
 [T,'全身 C',[['squat',3,'8-10',120],['pushup',3,'力竭',60],['crow',3,'12',60],['lateral',3,'15',45],['legraise',3,'12',45]]],
 [C,'HIIT 跟练',[['follow',1,'30 分钟',0]]],
@@ -434,8 +434,8 @@ const PLANS=[
 [T,'上肢力量',[['bench',4,'6-8',120],['row',4,'6-8',120],['ohp',3,'8',90],['pull',3,'力竭',90],['curl',2,'10',60]]],
 [T,'下肢力量',[['squat',4,'6-8',150],['rdl',3,'8',120],['legpress',3,'10',90],['calf',4,'12',45],['plank',3,'45 秒',45]]],
 [C,'有氧 + 核心',[['jog',1,'30 分钟',0],['legraise',3,'12',45]]],
-[T,'上肢容量',[['incdb',4,'10-12',75],['lat',4,'10-12',75],['lateral',4,'15',45],['face',3,'15',45],['push',3,'12',45],['hammer',3,'12',45]]],
-[T,'下肢容量',[['bulg',3,'10/侧',90],['thrust',4,'10',90],['legpress',3,'15',75],['calf',4,'15',45]]],
+[T,'上肢容量',[['incdb',4,'10-12',90],['lat',4,'10-12',90],['lateral',4,'15',45],['face',3,'15',45],['push',3,'12',45],['hammer',3,'12',45]]],
+[T,'下肢容量',[['bulg',3,'10/侧',90],['thrust',4,'10',90],['legpress',3,'15',90],['calf',4,'15',45]]],
 [C,'HIIT 跑操',[['hiitrun',1,'4 轮',0],['stretch',1,'10 分钟',0]]],
 [R,'休息',[]]]},
 {id:'str5x5',n:'12 周 5×5 力量',d:'深蹲卧推硬拉 · 练绝对力量',days:84,goal:'300',note:'A/B 两套交替；每次完成 5×5 就加 2.5 kg（硬拉加 5 kg），连续 3 次失败就降 10% 重来。',w:[
@@ -447,19 +447,19 @@ const PLANS=[
 [C,'有氧 + 拉伸',[['bike',1,'30 分钟',0],['stretch',1,'15 分钟',0]]],
 [R,'休息',[]]]},
 {id:'glute',n:'42 天臀腿塑形',d:'练臀不粗腿 · 每周 4 练',days:42,goal:'0',note:'臀部动作顶峰停 1–2 秒找发力；腿粗担心可以少做腿举、多做臀推和 RDL。',w:[
-[T,'臀部力量',[['thrust',4,'10-12',90],['rdl',4,'10',90],['bulg',3,'10/侧',75],['bridge',3,'20',45]]],
+[T,'臀部力量',[['thrust',4,'10-12',90],['rdl',4,'10',120],['bulg',3,'10/侧',90],['bridge',3,'20',45]]],
 [C,'站立 HIIT',[['follow',1,'30 分钟',0]]],
-[T,'上肢 + 核心',[['lat',3,'12',60],['dbbench',3,'12',60],['lateral',3,'15',45],['plank',3,'45 秒',45],['legraise',3,'12',45]]],
-[T,'臀腿容量',[['goblet',4,'15',60],['lunge',3,'12/侧',60],['swing',4,'20',60],['bridge',3,'25',45]]],
+[T,'上肢 + 核心',[['lat',3,'12',90],['dbbench',3,'12',90],['lateral',3,'15',45],['plank',3,'45 秒',45],['legraise',3,'12',45]]],
+[T,'臀腿容量',[['goblet',4,'15',90],['lunge',3,'12/侧',60],['swing',4,'20',60],['bridge',3,'25',45]]],
 [C,'快走',[['walk',1,'40 分钟',0]]],
-[T,'全身循环',[['thrust',3,'15',60],['pushup',3,'力竭',60],['dbrow',3,'12/侧',45],['climber',3,'40 秒',30]]],
+[T,'全身循环',[['thrust',3,'15',90],['pushup',3,'力竭',60],['dbrow',3,'12/侧',45],['climber',3,'40 秒',30]]],
 [R,'休息',[]]]},
 {id:'db42',n:'42 天哑铃居家增肌',d:'一对哑铃 + 一张凳 · 每周 4 练',days:42,goal:'300',note:'买可调哑铃（单只 2–24 kg）最省地方；次数上限做到就加重量或放慢下放。',w:[
-[T,'胸肩三头',[['dbbench',4,'8-12',90],['incdb',3,'10-12',75],['ohp',3,'10',75],['lateral',4,'15',45],['dip',3,'力竭（椅子）',60]]],
-[T,'背二头',[['dbrow',4,'10/侧',75],['rdl',3,'12',90],['curl',3,'12',60],['hammer',3,'12',60]]],
+[T,'胸肩三头',[['dbbench',4,'8-12',90],['incdb',3,'10-12',90],['ohp',3,'10',90],['lateral',4,'15',45],['dip',3,'力竭（椅子）',90]]],
+[T,'背二头',[['dbrow',4,'10/侧',75],['rdl',3,'12',120],['curl',3,'12',60],['hammer',3,'12',60]]],
 [C,'HIIT 跟练',[['follow',1,'30 分钟',0]]],
-[T,'腿臀',[['goblet',4,'12',90],['bulg',3,'10/侧',75],['rdl',3,'12',90],['bridge',3,'20',45],['calf',4,'20',30]]],
-[T,'全身泵感',[['dbbench',3,'15',60],['dbrow',3,'15/侧',60],['lunge',3,'12/侧',60],['lateral',3,'20',30],['curl',3,'15',45]]],
+[T,'腿臀',[['goblet',4,'12',90],['bulg',3,'10/侧',90],['rdl',3,'12',120],['bridge',3,'20',45],['calf',4,'20',30]]],
+[T,'全身泵感',[['dbbench',3,'15',90],['dbrow',3,'15/侧',60],['lunge',3,'12/侧',60],['lateral',3,'20',30],['curl',3,'15',45]]],
 [C,'户外快走',[['walk',1,'40 分钟',0]]],
 [R,'休息',[]]]},
 {id:'office28',n:'28 天上班族 30 分钟',d:'每天 30 分钟 · 午休或下班就能练',days:28,goal:'-400',note:'时间紧就把组间休息压到 30–45 秒；每天走够 8000 步比多练一次更重要。',w:[
@@ -699,7 +699,7 @@ function renderRun(jump){
     <div class="setline"><div><small>${n>=e[1]?'全部完成':'当前'}</small><span class="num">${n>=e[1]?'✓':`${cur+1}<small style="font-size:20px">/${e[1]} 组</small>`}</span></div><div><small>每组</small><span class="num" style="${String(e[2]).length>5?'font-size:30px':''}">${esc(e[2])}</span></div></div>
     ${loadCard(j,run.day)}
     <div class="sdots">${Array.from({length:e[1]},(_,b)=>`<button class="set ${b===n?'cur':''}" aria-label="第 ${b+1} 组" aria-pressed="${!!r.sets[j]?.[b]}" data-e="${j}" data-s="${b}">${r.sets[j]?.[b]?'✓':b+1}</button>`).join('')}</div>
-    <p class="s mute">${e[3]?`组间休息 ${e[3]} 秒，点「完成这一组」自动开始倒计时。`:'做完点「完成」。'}</p>
+    <p class="s mute">${e[3]?`组间休息 ${e[3]} 秒：${e[3]>=120?'大重量复合动作，歇够了下一组才能做满次数':e[3]>=75?'多关节动作，歇到呼吸平稳再开始':e[3]>=45?'小肌群动作，45–60 秒就够':'燃脂循环，短休息让心率保持在高位'}。点「完成第 n 组」自动倒计时，没歇够可以 +15 秒。`:'做完点「完成」。'}</p>
     <details><summary>怎么做 · 看视频 ›</summary><ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol><div class="tip">要点：${x.t}</div>
     <div class="vid" id="v-${e[0]}"><div class="row">${VID[e[0]]&&EMB?`<button class="btn sm o" data-play="${e[0]}">▶ 在这里播放</button>`:''}<a class="btn sm" href="${VID[e[0]]?vidUrl(VID[e[0]]):'https://search.bilibili.com/all?keyword='+encodeURIComponent(x.kw)}" target="_blank" rel="noopener">${VID[e[0]]?'B 站：'+VID[e[0]][1]:'B 站搜教学视频'}</a><label class="btn sm" style="margin:0">+ 插入我的视频<input type="file" accept="video/*" multiple data-up="${e[0]}" hidden></label></div></div></details></section>`}).join('');
   d[2].forEach(e=>loadVid(e[0]));
